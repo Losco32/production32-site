@@ -350,6 +350,9 @@ footer{background:var(--nn);color:var(--w);padding:54px var(--pad);display:flex;
   .port-intro{justify-self:start}
   .port-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .port-item,.port-item.wide,.port-item.tall{grid-column:span 1;aspect-ratio:3/4;min-height:0}
+  /* nessuno spazio vuoto in griglia: flusso denso e Shaka a tutta larghezza (11 tessere, una vale due celle) */
+  .port-grid{grid-auto-flow:dense}
+  .port-item.m-full{grid-column:span 2;aspect-ratio:8/5}
   .port-ph{padding:16px;background:linear-gradient(0deg,rgba(16,16,16,.78) 0,rgba(16,16,16,.55) 30%,transparent 62%)}
   .port-ph .pb{font-size:17px;line-height:1.2}
   .about-wrap{grid-template-columns:1fr;gap:48px}
@@ -499,8 +502,16 @@ body.pg-out{opacity:0;transition:opacity .15s var(--ease)}
       <div class="port-overlay"><div class="pd"></div><div class="pb">Fogal</div><div class="pc">Fashion Shooting · 2023</div></div>
     </div>
 
+    <!-- Shaka Beauty Hotel — Events, tessera larga: prima di Luisa Spagnoli, così è il primo con il filtro Events -->
+    <div class="port-item wide m-full rv" data-cat="events" data-brand="Shaka Beauty Hotel" data-cap="Shaka Beauty Hotel · per The Fairplay · 2026"
+         data-imgs='["assets/portfolio/shaka-beauty-hotel/01.webp","assets/portfolio/shaka-beauty-hotel/02.webp","assets/portfolio/shaka-beauty-hotel/03.webp"]'>
+      <img src="assets/portfolio/shaka-beauty-hotel/01.webp" width="1500" height="2000" alt="Shaka Beauty Hotel: la Conciergerie con il concierge dietro il banco" loading="lazy" style="object-position:center 15%" onerror="this.style.display='none'">
+      <div class="port-ph"><div class="pb">Shaka Beauty Hotel</div><div class="pc">Event · per The Fairplay</div></div>
+      <div class="port-overlay"><div class="pd"></div><div class="pb">Shaka Beauty Hotel</div><div class="pc">Event · per The Fairplay</div></div>
+    </div>
+
     <!-- Gamat -->
-    <div class="port-item rv d1" data-cat="fashion" data-brand="Gamat" data-cap="Gamat x La Martina — foto + video"
+    <div class="port-item wide rv d1" data-cat="fashion" data-brand="Gamat" data-cap="Gamat x La Martina — foto + video"
          data-imgs='["assets/portfolio/gamat/01.webp","assets/portfolio/gamat/02.webp","assets/portfolio/gamat/03.webp"]'>
       <img src="assets/portfolio/gamat/01.webp" width="1334" height="2000" alt="Gamat" loading="lazy" onerror="this.style.display='none'">
       <div class="port-ph"><div class="pb">Gamat</div><div class="pc">Fashion · Milano</div></div>
@@ -536,14 +547,6 @@ body.pg-out{opacity:0;transition:opacity .15s var(--ease)}
 
 
     <!-- ===== Eventi: progetti per The Fairplay (ultima riga, registro reportage) ===== -->
-
-    <!-- Shaka Beauty Hotel — primo del blocco eventi, tessera larga -->
-    <div class="port-item wide rv" data-cat="events" data-brand="Shaka Beauty Hotel" data-cap="Shaka Beauty Hotel · per The Fairplay"
-         data-imgs='["assets/portfolio/shaka-beauty-hotel/01.webp","assets/portfolio/shaka-beauty-hotel/02.webp","assets/portfolio/shaka-beauty-hotel/03.webp"]'>
-      <img src="assets/portfolio/shaka-beauty-hotel/01.webp" width="1500" height="2000" alt="Shaka Beauty Hotel: la Conciergerie con il concierge dietro il banco" loading="lazy" style="object-position:center 15%" onerror="this.style.display='none'">
-      <div class="port-ph"><div class="pb">Shaka Beauty Hotel</div><div class="pc">Event · per The Fairplay</div></div>
-      <div class="port-overlay"><div class="pd"></div><div class="pb">Shaka Beauty Hotel</div><div class="pc">Event · per The Fairplay</div></div>
-    </div>
 
     <!-- Jameson Black Barrel -->
     <div class="port-item rv" data-cat="events" data-brand="Jameson" data-cap="Jameson Black Barrel — tour nazionale · per The Fairplay · 2023"

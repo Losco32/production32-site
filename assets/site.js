@@ -20,8 +20,20 @@ document.querySelectorAll('.nav-drop > a').forEach(a=>{
 });
 
 // Reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.14});
-document.querySelectorAll('.rv').forEach(r=>io.observe(r));
+// Sopra la piega (e tutto ciò che sta già sopra la posizione di scorrimento) compare subito, senza effetto.
+// Il resto compare quando entra nella finestra. Gli elementi saltati con uno scorrimento veloce
+// (mai stati in vista, quindi non segnalati dall'osservatore) vengono mostrati dal controllo allo scroll.
+const showRv=r=>{r.classList.add('vis');io.unobserve(r)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)showRv(e.target)}),{threshold:.01,rootMargin:'0px 0px -8% 0px'});
+let rvTodo=[];
+document.querySelectorAll('.rv').forEach(r=>{
+  if(r.getBoundingClientRect().top<innerHeight){r.classList.add('rv-now','vis')}else{rvTodo.push(r);io.observe(r)}
+});
+let rvTick=false;
+addEventListener('scroll',()=>{
+  if(rvTick||!rvTodo.length)return;rvTick=true;
+  requestAnimationFrame(()=>{rvTick=false;rvTodo=rvTodo.filter(r=>{if(r.classList.contains('vis'))return false;if(r.getBoundingClientRect().bottom<0){showRv(r);return false}return true})});
+},{passive:true});
 
 // Page transition — fade breve in uscita verso link interni
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -37,3 +49,5 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     setTimeout(()=>{location.href=a.href},150);
   });
 }
+// Ritorno dalla cache del browser (tasto Indietro): la pagina non deve restare sfumata a opacità 0
+addEventListener('pageshow',()=>document.body.classList.remove('pg-out'));

@@ -20,15 +20,22 @@
 }
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{font-family:var(--fb);background:var(--w);color:var(--n);overflow-x:hidden;line-height:1.5}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--tb);color:var(--n)}
 
 /* REVEAL */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.vis{opacity:1;transform:none}
+/* sopra la piega: nessun effetto, il contenuto è già lì (vedi site.js) */
+.rv.rv-now{transition:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto}}
+
+/* SKIP LINK — visibile solo alla tastiera */
+.skip-link{position:absolute;left:12px;top:-120px;z-index:300;background:var(--n);color:var(--w);font-family:var(--fb);font-size:13px;letter-spacing:.08em;padding:14px 20px}
+.skip-link:focus{top:12px;outline:2px solid var(--tb);outline-offset:2px}
+main:focus{outline:none}
 
 /* SHARED ATOMS */
 .eyebrow{font-family:var(--fb);font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--td);display:flex;align-items:center;gap:14px}
@@ -133,6 +140,7 @@ nav.sc .nav-logo img{height:24px}
 .cs-list{display:flex;flex-direction:column;gap:1px;background:var(--gb);border:1px solid var(--gb);margin-top:16px}
 .cs-card{background:var(--w);padding:34px 30px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;transition:background .35s var(--ease)}
 .cs-card:hover{background:var(--gl)}
+.cs-card:hover .cs-stat-lbl{color:var(--g)}
 .cs-card-body{display:flex;flex-direction:column;gap:10px;min-width:0}
 .cs-card .cs-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--td)}
 .cs-card h3{font-family:var(--fh);font-weight:400;font-size:22px;letter-spacing:-.01em}
@@ -154,6 +162,7 @@ nav.sc .nav-logo img{height:24px}
 .stat-callout-val{font-family:var(--fh);font-weight:200;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.01em;color:var(--n)}
 .content-sec.dark .stat-callout-val{color:var(--w)}
 .stat-callout-lbl{font-size:13px;font-weight:300;line-height:1.6;color:var(--gm);margin-top:12px;max-width:420px}
+.content-sec.grey .stat-callout-lbl{color:var(--g)}
 .content-sec.dark .stat-callout-lbl{color:#9a9a9a}
 .quote-sec{padding:clamp(70px,11vh,130px) var(--pad);display:flex;justify-content:center;text-align:center}
 .pull-quote{font-family:var(--fh);font-weight:300;font-size:clamp(24px,3.2vw,38px);line-height:1.35;letter-spacing:-.01em;color:var(--n);max-width:760px}
@@ -162,7 +171,7 @@ nav.sc .nav-logo img{height:24px}
 /* FOOTER (identico a index.html) */
 footer{background:var(--nn);color:var(--w);padding:54px var(--pad);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08)}
 .flogo{display:flex;align-items:center;gap:8px}
-.flogo img{height:24px}
+.flogo img{height:24px;width:auto}
 .flogo .txt{font-family:var(--fh);font-size:15px;letter-spacing:.16em;text-transform:uppercase}
 .flogo .txt span{color:var(--tb)}
 .finfo,.fpiva{font-size:12px;line-height:1.7;color:var(--gm-dark)}
@@ -200,4 +209,15 @@ body.pg-out{opacity:0;transition:opacity .15s var(--ease)}
   footer{flex-direction:column;align-items:flex-start}
   .fpiva{text-align:left}
   .cta-band{align-items:flex-start}
+  /* aree cliccabili da 44 px su telefono */
+  .nav-logo{min-height:44px;margin:-7px 0}
+  .nav-toggle{min-height:44px;margin:-14px -6px -14px 0;padding:0 6px}
+  .nav-links.open a{display:block;padding:9px 12px}
+  .nav-drop-menu a{padding:11px 0}
+  .page-hero .breadcrumb{margin:-13px 0 9px}
+  .page-hero .breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
+  .flogo{min-height:44px}
+  .fsocial{gap:0;margin-left:-12px}
+  .fsocial a{padding:12px}
+  .fpiva a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
 }
